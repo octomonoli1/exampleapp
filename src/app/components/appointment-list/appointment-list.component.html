@@ -1,0 +1,54 @@
+<div class="flex justify-between items-center mb-6">
+  <h1>Agenda de Citas</h1>
+  <a routerLink="/app/appointments/new" class="btn btn-primary">+ Nueva Cita</a>
+</div>
+
+<div class="card">
+  @if (loading) {
+    <p class="text-center py-4">Cargando datos...</p>
+  } @else {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha y Hora</th>
+            <th>Paciente</th>
+            <th>Veterinario</th>
+            <th>Motivo</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (app of appointments; track app.id) {
+            <tr>
+              <td class="font-medium">{{ app.date }} {{ app.time }}</td>
+              <td>{{ app.patientName }}</td>
+              <td>{{ app.vetName }}</td>
+              <td>{{ app.reason }}</td>
+              <td>
+                <span class="badge" 
+                  [class.badge-success]="app.status === 'completed'" 
+                  [class.badge-warning]="app.status === 'pending'"
+                  [class.badge-danger]="app.status === 'cancelled'">
+                  {{ app.status | uppercase }}
+                </span>
+              </td>
+              <td class="flex gap-2">
+                @if (app.status === 'pending') {
+                  <button (click)="updateStatus(app.id, 'completed')" class="btn btn-secondary btn-sm" title="Marcar completada">✔</button>
+                }
+                <a [routerLink]="['/appointments/edit', app.id]" class="btn btn-secondary btn-sm">Editar</a>
+                <button (click)="deleteAppointment(app.id)" class="btn btn-danger btn-sm">Eliminar</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="text-center py-4">No hay citas programadas.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

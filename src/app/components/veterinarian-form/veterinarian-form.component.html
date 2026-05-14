@@ -1,0 +1,29 @@
+<div class="mb-6">
+  <h1>{{ isEditMode ? 'Editar Veterinario' : 'Nuevo Veterinario' }}</h1>
+</div>
+
+<div class="card">
+  <form [formGroup]="vetForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="name">Nombre Completo</label>
+      <input id="name" type="text" formControlName="name" placeholder="Ej. Dr. Juan López">
+    </div>
+
+    <div class="form-group">
+      <label for="specialty">Especialidad</label>
+      <input id="specialty" type="text" formControlName="specialty" placeholder="Ej. Cirugía">
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Teléfono de Contacto</label>
+      <input id="phone" type="tel" formControlName="phone" placeholder="555-1234">
+    </div>
+
+    <div class="flex gap-4 mt-4">
+      <button type="submit" class="btn btn-primary" [disabled]="vetForm.invalid || loading">
+        {{ loading ? 'Guardando...' : 'Guardar Veterinario' }}
+      </button>
+      <a routerLink="/app/veterinarians" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>

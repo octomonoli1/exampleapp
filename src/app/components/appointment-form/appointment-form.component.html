@@ -1,0 +1,59 @@
+<div class="mb-6">
+  <h1>{{ isEditMode ? 'Editar Cita' : 'Agendar Cita' }}</h1>
+</div>
+
+<div class="card">
+  <form [formGroup]="appForm" (ngSubmit)="onSubmit()">
+    <div class="flex gap-4">
+      <div class="form-group" style="flex: 1;">
+        <label for="date">Fecha</label>
+        <input id="date" type="date" formControlName="date">
+      </div>
+      <div class="form-group" style="flex: 1;">
+        <label for="time">Hora</label>
+        <input id="time" type="time" formControlName="time">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="patientId">Paciente</label>
+      <select id="patientId" formControlName="patientId">
+        <option value="">Seleccione el paciente...</option>
+        @for (patient of patients; track patient.id) {
+          <option [value]="patient.id">{{ patient.name }} ({{ patient.species }})</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="veterinarianId">Veterinario</label>
+      <select id="veterinarianId" formControlName="veterinarianId">
+        <option value="">Seleccione el veterinario...</option>
+        @for (vet of veterinarians; track vet.id) {
+          <option [value]="vet.id">{{ vet.name }} - {{ vet.specialty }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="reason">Motivo de la consulta</label>
+      <textarea id="reason" formControlName="reason" rows="3" placeholder="Ej. Revisión anual, Vacuna..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="status">Estado</label>
+      <select id="status" formControlName="status">
+        <option value="pending">Pendiente</option>
+        <option value="completed">Completada</option>
+        <option value="cancelled">Cancelada</option>
+      </select>
+    </div>
+
+    <div class="flex gap-4 mt-4">
+      <button type="submit" class="btn btn-primary" [disabled]="appForm.invalid || loading">
+        {{ loading ? 'Guardando...' : 'Guardar Cita' }}
+      </button>
+      <a routerLink="/app/appointments" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
